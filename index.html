@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>연애 스타일 테스트</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding: 30px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 { margin-bottom: 20px; }
+    .question { font-size: 18px; margin: 20px 0; }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b81;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #ff4757; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>연애 스타일 테스트 ❤️</h1>
+  <div id="quiz"></div>
+  <div id="result" class="hidden"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "연인이 연락이 늦을 때 당신은?",
+    a: [
+      { text: "걱정돼서 계속 확인", type: "A" },
+      { text: "기다리지만 신경 쓰임", type: "B" },
+      { text: "괜찮음, 내 시간 즐김", type: "C" }
+    ]
+  },
+  {
+    q: "데이트 스타일은?",
+    a: [
+      { text: "항상 같이 있고 싶다", type: "A" },
+      { text: "적당히 자주", type: "B" },
+      { text: "각자 시간도 중요", type: "C" }
+    ]
+  },
+  {
+    q: "싸웠을 때 당신은?",
+    a: [
+      { text: "바로 풀어야 함", type: "A" },
+      { text: "시간 두고 대화", type: "B" },
+      { text: "혼자 정리 후 대화", type: "C" }
+    ]
+  },
+  {
+    q: "연애에서 가장 중요한 것은?",
+    a: [
+      { text: "애정 표현", type: "A" },
+      { text: "신뢰", type: "B" },
+      { text: "자유", type: "C" }
+    ]
+  },
+  {
+    q: "이상적인 연인은?",
+    a: [
+      { text: "항상 함께하는 사람", type: "A" },
+      { text: "편안한 사람", type: "B" },
+      { text: "독립적인 사람", type: "C" }
+    ]
+  }
+];
+
+let current = 0;
+let scores = { A: 0, B: 0, C: 0 };
+
+function showQuestion() {
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+
+  if (current < questions.length) {
+    const q = questions[current];
+    const title = document.createElement("div");
+    title.className = "question";
+    title.innerText = q.q;
+    quiz.appendChild(title);
+
+    q.a.forEach(answer => {
+      const btn = document.createElement("button");
+      btn.innerText = answer.text;
+      btn.onclick = () => {
+        scores[answer.type]++;
+        current++;
+        showQuestion();
+      };
+      quiz.appendChild(btn);
+    });
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  const resultDiv = document.getElementById("result");
+  resultDiv.classList.remove("hidden");
+
+  let resultType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+  let resultText = "";
+  let match = "";
+
+  if (resultType === "A") {
+    resultText = "🔥 올인형 연애 스타일: 애정 표현이 풍부하고 상대에게 집중하는 타입";
+    match = "👉 궁합: 자유로운 C 타입 (균형을 맞춰줌)";
+  } else if (resultType === "B") {
+    resultText = "⚖️ 안정형 연애 스타일: 신뢰와 균형을 중요하게 생각하는 타입";
+    match = "👉 궁합: 같은 B 타입 (편안한 연애 가능)";
+  } else {
+    resultText = "🌿 독립형 연애 스타일: 개인 시간을 중요하게 생각하는 타입";
+    match = "👉 궁합: 애정 많은 A 타입 (서로 보완)";
+  }
+
+  resultDiv.innerHTML = `<h2>당신의 결과</h2><p>${resultText}</p><p>${match}</p>`;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
